@@ -15,29 +15,44 @@
   <button onclick="sendToken()">Submit</button>
   <p id="result"></p>
 
-  <script>
-    function sendToken() {
-      var token = grecaptcha.getResponse();
-      if (token.length === 0) {
-        document.getElementById("result").innerText = "❌ Please complete the reCAPTCHA!";
-      } else {
-        document.getElementById("result").innerText = "✅ CAPTCHA complete!";
-        var encodedToken = encodeURIComponent(token);
+<script>
+  function sendToken() {
+    var token = grecaptcha.getResponse();
 
-        // ✅ Update URL without reloading or redirecting
-        const newUrl = "captcha_done.html?token=" + encodedToken;
-        history.replaceState(null, "", newUrl);
-
-        // (Optional) Let Delphi know you’re done (e.g., through polling or message)
-        console.log("Token saved in URL:", newUrl);
-      }
+    if (token.length === 0) {
+      document.getElementById("result").innerText =
+        "❌ Please complete the reCAPTCHA!";
+      return;
     }
 
-    function resetCaptcha() {
-      grecaptcha.reset();
-      document.getElementById("result").innerText = "";
-    }
-  </script>
+    document.getElementById("result").innerText =
+      "✅ CAPTCHA complete!";
+
+    var encodedToken = encodeURIComponent(token);
+
+    // Change the URL without reloading the page
+    history.replaceState(
+      null,
+      "",
+      window.location.pathname + "?token=" + encodedToken
+    );
+
+    console.log("Token saved in URL.");
+  }
+
+  function resetCaptcha() {
+    grecaptcha.reset();
+
+    document.getElementById("result").innerText = "";
+
+    // Remove the token from the URL
+    history.replaceState(
+      null,
+      "",
+      window.location.pathname
+    );
+  }
+</script>
 </body>
 </html>
 
