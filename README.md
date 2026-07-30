@@ -26,31 +26,20 @@
     }
 
     document.getElementById("result").innerText =
-      "✅ CAPTCHA complete!";
+        "✅ CAPTCHA complete!";
 
-    var encodedToken = encodeURIComponent(token);
+    // Send token directly to Delphi
+    if (window.chrome &&
+        window.chrome.webview &&
+        window.chrome.webview.postMessage) {
 
-    // Change the URL without reloading the page
-    history.replaceState(
-      null,
-      "",
-      window.location.pathname + "?token=" + encodedToken
-    );
-
-    console.log("Token saved in URL.");
+        window.chrome.webview.postMessage(token);
+    }
   }
 
   function resetCaptcha() {
     grecaptcha.reset();
-
     document.getElementById("result").innerText = "";
-
-    // Remove the token from the URL
-    history.replaceState(
-      null,
-      "",
-      window.location.pathname
-    );
   }
 </script>
 </body>
