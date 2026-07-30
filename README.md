@@ -18,7 +18,7 @@
   <h2>Verify you're human</h2>
 
   <div class="g-recaptcha"
-       data-sitekey="YOUR_SITE_KEY">
+       data-sitekey="6LdeqOsrAAAAAPkG8Ht1RhUk-xYvRPCODkmrvcNm">
   </div>
 
   <button onclick="sendToken()">Submit</button>
