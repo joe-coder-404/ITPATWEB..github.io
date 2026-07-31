@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Delphi reCAPTCHA v2 Test</title>
+
   <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
   <style>
     #result {
       margin-top: 10px;
@@ -21,36 +23,38 @@
        data-sitekey="6LdeqOsrAAAAAPkG8Ht1RhUk-xYvRPCODkmrvcNm">
   </div>
 
+  <br>
+
   <button onclick="sendToken()">Submit</button>
 
   <p id="result"></p>
 
   <script>
+
     function sendToken() {
       var token = grecaptcha.getResponse();
 
       if (token.length === 0) {
         document.getElementById("result").innerText =
           "❌ Please complete the reCAPTCHA!";
-      } else {
-
-        document.getElementById("result").innerText =
-          "✅ CAPTCHA complete!";
-
-        var encodedToken = encodeURIComponent(token);
-
-        // Update the browser URL without reloading
-        const newUrl = "captcha_done.html?token=" + encodedToken;
-        history.replaceState(null, "", newUrl);
-
-        console.log("Token saved in URL:", newUrl);
+        return;
       }
+
+      document.getElementById("result").innerText =
+        "✅ CAPTCHA complete!";
+
+      // Encode the token so it is safe in the URL
+      var encodedToken = encodeURIComponent(token);
+
+      // Navigate to the same page with the token in the URL
+      window.location.href = window.location.pathname + "?token=" + encodedToken;
     }
 
     function resetCaptcha() {
       grecaptcha.reset();
       document.getElementById("result").innerText = "";
     }
+
   </script>
 
 </body>
